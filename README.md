@@ -36,39 +36,44 @@ identify open ports and running services, and generate an automated, consolidate
 ## Installation & Setup
 
 1. *Clone the repository:*
-   bash
+   ```bash
    git clone https://github.com
    cd Automated-Home-Network-Scanner-using-Nmap-and-Python
+   ```
    
 
 2. *Create and activate a virtual environment:*
-   bash
+   ```bash
    python3 -m venv venv
    source venv/bin/activate
+   ```
    
 
 3. *Install dependencies:*
-   bash
+   ```bash
    pip install -r requirements.txt
+   # or install the library directly :
+   pip install python-nmap
+   ```
    
 
 ## Usage
 
-Run the script with root privileges (sudo) using your virtual environment's Python interpreter so Nmap can send raw ARP packets:
+Run the script with root privileges (`sudo`) using your virtual environment's Python interpreter so Nmap can send raw ARP packets:
 
-bash
+```bash
 sudo ./venv/bin/python3 home_scanner.py
-
+```
 
 Enter your local subnet when prompted (e.g., 192.168.0.0/24). Once complete, view the generated report:
 
-bash
+```bash
 cat scan_report.txt
-
+```
 
 ## Sample Output (Anonymized)
 
-text
+```text
 Network Scan Report for 192.168.0.0/24
 ========================================
 
@@ -88,7 +93,7 @@ IP Address : 192.168.0.8
 MAC Address: Not available
 Open Ports & Services:
   - None found
-
+```
 
 ## Disclaimer
-This tool is intended strictly for educational purposes and authorized scanning of networks you own or have explicit permission to test.
+This tool is intended strictly for educational purposes and authorized scanning of networks only.
