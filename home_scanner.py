@@ -19,10 +19,19 @@ scanner.scan(hosts=subnet, arguments="-sn -PR -T4") # Runs nmap scan across ever
                                                     # & Speeds up the scan so it finishes faster - -T4
 active_hosts = [host for host in scanner.all_hosts() if scanner[host].state() == "up"]
 
+# Saves MAC addresses right away before the service , version detection  overwrites the scanner object
+mac_map = {
+    host: scanner[host].get("addresses", {}).get("mac", "Not available")
+    for host in active_hosts
+}
+#Even with -Pn, python-nmap still overwrites the old scan data in memory when you call scanner.scan() a second time.
+
 # 4.IDENTIFY OPEN PORTS,  && 5. IDENTIFY RUNNING SERVICES
 if active_hosts :
   scanner.scan(hosts=" ".join(active_hosts), arguments="-Pn -sV -T4") #Detects  open ports &  services and version running on open ports - -sV
-                                                                  # & Speeds up the scan so it finishes faster - -T4
+                                                                      # & Speeds up the scan so it finishes faster - -T4
+                                                                      #-Pn - Skips host discovery .
+                                                                     
 report_lines = [f"Network Scan Report for {subnet}\n" + "=" * 40]
 
 for host in scanner.all_hosts():
