@@ -1,5 +1,5 @@
 
-
+#Make sure that your VM is in Bridged Adapter network mode , while working on this project .
 
                                                                   # AUTOMATED HOME NETWORK SCANNER USING NMAP & PYTHON
 
