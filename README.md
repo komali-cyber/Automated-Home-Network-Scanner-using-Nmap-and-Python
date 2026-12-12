@@ -71,7 +71,7 @@ Enter your local subnet when prompted (e.g., 192.168.0.0/24). Once complete, vie
 cat scan_report.txt
 ```
 
-## Sample Output (Anonymized)
+## Sample Output (Actual output from Kali Linux ) , but changed IP addresses & MAC addresses
 
 ```text
 Network Scan Report for 192.168.0.0/24
