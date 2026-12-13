@@ -96,6 +96,8 @@ for host in scanner.all_hosts():
                 service = port_info.get("name", "unknown") #Extracts the name of the running service 
                 version = port_info.get("version", "").strip() #Extracts the software version if Nmap detected one (such as OpenSSH 8.9)
                 service_desc = f"{service} {version}".strip() #Combines the service name and version into one clean label.
+
+              # FLAGGING HIGH RISKY PORTS
                 warning = RISKY_PORTS.get(port) #Checks for risky ports & flags it as RISKY in the terminal, if present .
 
      device_data["open_ports"].append({  #Appending ( adding without overwriting ) this data to JSON file.
