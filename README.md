@@ -76,28 +76,126 @@ Enter your local subnet when prompted (e.g., 192.168.0.0/24). Once complete, vie
 cat scan_report.json
 ```
 
-## Sample Output (Actual output from Kali Linux ) , but changed IP addresses & MAC addresses
+## Sample Output (Actual output from Kali Linux ) , but changed IP addresses &  anonymized MAC addresses
 
 ```text
-Network Scan Report for 192.168.0.0/24
-========================================
-
-IP Address : 192.168.0.5
-MAC Address: XX:XX:XX:XX:XX:01
-Open Ports & Services:
-  - 53/tcp: domain
-  - 80/tcp: http
-  - 443/tcp: https
-
-IP Address : 192.168.0.21
-MAC Address: XX:XX:XX:98:BE:D5
-Open Ports & Services:
-  - 3306/tcp: mysql
-
-IP Address : 192.168.0.8
-MAC Address: Not available
-Open Ports & Services:
-  - None found
+{
+    "report_title": "Network Scan Report for 192.168.0.0/24",
+    "subnet": "192.168.0.0/24",
+    "active_devices_count": 7,
+    "devices": [
+        {
+            "ip": "192.168.0.1",
+            "mac": "XX:XX:XX:XX:XX:E1",
+            "vendor": "Unknown Vendor",
+            "os": "Linux 3.10 - 4.11",
+            "open_ports": [
+                {
+                    "port": 1900,
+                    "protocol": "tcp",
+                    "service": "upnp",
+                    "version": "1.6.19",
+                    "risk_warning": "None"
+                }
+            ]
+        },
+        {
+            "ip": "192.168.0.2",
+            "mac": "XX:XX:XX:XX:XX:7A",
+            "vendor": "Unknown Vendor",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 1900,
+                    "protocol": "tcp",
+                    "service": "upnp",
+                    "version": "1.6.19",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        },
+        {
+            "ip": "192.168.0.3",
+            "mac": "XX:XX:XX:XX:XX:F7",
+            "vendor": "Unknown Vendor",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 1900,
+                    "protocol": "tcp",
+                    "service": "upnp",
+                    "version": "1.6.19",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        },
+        {
+            "ip": "192.168.0.4",
+            "mac": "XX:XX:XX:XX:XX:DE",
+            "vendor": "Arcadyan",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 1900,
+                    "protocol": "tcp",
+                    "service": "upnp",
+                    "version": "1.6.19",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        },
+        {
+            "ip": "192.168.0.5",
+            "mac": "XX:XX:XX:XX:XX:D5",
+            "vendor": "Intel Corporate",
+            "os": "Microsoft Windows 11 21H2",
+            "open_ports": [
+                {
+                    "port": 3306,
+                    "protocol": "tcp",
+                    "service": "mysql",
+                    "version": "",
+                    "risk_warning": "None"
+                }
+            ]
+        },
+        {
+            "ip": "192.168.0.6",
+            "mac": "XX:XX:XX:XX:XX:29",
+            "vendor": "Cloud Network Technology Singapore PTE.",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 3306,
+                    "protocol": "tcp",
+                    "service": "mysql",
+                    "version": "",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        },
+        {
+            "ip": "192.168.0.7",
+            "mac": "Not available",
+            "vendor": "Unknown Vendor",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 3306,
+                    "protocol": "tcp",
+                    "service": "mysql",
+                    "version": "",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        }
+    ]
+}
 ```
 
 ## Disclaimer
