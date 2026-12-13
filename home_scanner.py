@@ -19,6 +19,7 @@ RISKY_PORTS = {                                   #List of the ports that are in
     21: "FTP (Unencrypted)",
     23: "Telnet (Unencrypted)",
     80: "HTTP (Unencrypted)",
+    110: "POP3 ( Insecure)",
     445: "SMB (Windows File Sharing)",
     3389: "RDP (Remote Desktop)"
 }
@@ -49,7 +50,7 @@ vendor_map = {
 #Even with -Pn, python-nmap still overwrites the old scan data in memory when you call scanner.scan() a second time.
 
 
-# 4.IDENTIFY OPEN PORTS,  && 5. IDENTIFY RUNNING SERVICES , 6. IDENTIFY OPERATING SYSTEM
+# 2.IDENTIFY OPEN PORTS && IDENTIFY OPERATING SYSTEM,  && 3. IDENTIFY RUNNING SERVICES  
 if active_hosts :
   scanner.scan(hosts=" ".join(active_hosts), arguments="-Pn -sV -O -T4") #Detects  open ports &  services and version running on open ports - -sV
                                                                   # & Speeds up the scan so it finishes faster - -T4
@@ -64,14 +65,12 @@ json_report = {
 
 for host in scanner.all_hosts():
 
-     # 2. COLLECT IP ADDRESSES FOR ACTIVE DEVICES 
-     ip_addr = host    #saves ip address of device to a variable 
-
-     # 3.COLLECT MAC ADDRESS WHERE AVAILABLE 
+     # 1.COLLECT MAC ADDRESS & VENDOR NAME 
+     ip_addr = host    #saves ip address of device to a variable
      mac_addr = scanner[host].get("addresses", {}).get("mac", "Not available")   #Looks for device MAC address, if none is found , it defaults to NOT AVAILABLE .
      vendor = vendor_map.get(host, "Unknown Vendor")
 
-     # 6. EXTRACTING OPERATING SYSTEM OF THE DEVICE
+     # 2. EXTRACTING OPERATING SYSTEM OF THE DEVICE
      os_name = "Unknown OS"       #Nmap starts by assuming that it doesn't know the OS , so that if it fails to guess, it just prints UNKNOWN OS , instead of giving error . 
      if "osmatch" in scanner[host] and len(scanner[host]["osmatch"]) > 0: #Before printing UNKNOWN OS , it checks once again that atleast there is one OS 
                                       # guess found by Nmap .
@@ -97,7 +96,7 @@ for host in scanner.all_hosts():
                 version = port_info.get("version", "").strip() #Extracts the software version if Nmap detected one (such as OpenSSH 8.9)
                 service_desc = f"{service} {version}".strip() #Combines the service name and version into one clean label.
 
-              # FLAGGING HIGH RISKY PORTS
+              # 4. FLAGGING HIGH RISKY PORTS
                 warning = RISKY_PORTS.get(port) #Checks for risky ports & flags it as RISKY in the terminal, if present .
 
      device_data["open_ports"].append({  #Appending ( adding without overwriting ) this data to JSON file.
@@ -115,7 +114,7 @@ for host in scanner.all_hosts():
 
 
 
-# 7.GENERATE AN AUTOMATED, CONSOLIDATED JSON AUDIT REPORT
+# 5.GENERATE AN AUTOMATED, CONSOLIDATED JSON AUDIT REPORT
 json_file = "scan_report.json"
 with open(json_file, "w", encoding="utf-8") as jf:
     json.dump(json_report, jf, indent=4)
