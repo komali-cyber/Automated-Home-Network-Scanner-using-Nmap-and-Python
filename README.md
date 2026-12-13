@@ -1,9 +1,9 @@
 # Automated Home Network Scanner Using Nmap & Python
 
-A lightweight Python and Nmap command-line tool built on Kali Linux to discover active devices across a home network, collect IP and MAC addresses, 
-identify open ports and running services, and generate an automated, consolidated scan report.
+A  Python and Nmap command-line tool built on Kali Linux to discover active devices across a home network, collects MAC addresses & MAC vendor lookup, 
+identify open ports , running services & operating system, and generate an automated, consolidated scan report (in JSON format).
 
-## How It Works (6 Core Tasks)
+## How It Works (5 Core Tasks)
 
 ### 1. Automated ARP Host Discovery (-sn & -PR)
 * *-sn*: Skips port scanning to perform fast host discovery.
@@ -14,22 +14,27 @@ identify open ports and running services, and generate an automated, consolidate
 * Nmap sends ARP requests to all possible IP addresses in the subnet (for a /24 network, there are 254 usable host addresses) as Layer 2 Ethernet broadcast frames.
 * Active devices reply with their MAC address, and Nmap marks them as *up* (e.g., 192.168.1.5 is at MAC ...). Unused or offline IPs do not respond and are marked *down*.
 
-### 2. Collecting IP Addresses
-* Collects the IP addresses of all active devices discovered during Stage 1.
-* Nmap identifies active devices, Python retrieves the discovered host addresses, and each IP address is stored and added to the network scan report.
+### - Collecting MAC(Media Access Control) Addresses and MAC Vendor ( Manufacturer ) lookup
+* During ARP discovery, devices on the local network respond with their MAC addresses. Nmap collects the available MAC information. Python retrieves the MAC address from Nmap's results.
+* The first 6 hex characters (3 bytes, e.g., DC:A6:32) are called the OUI (Organizationally Unique Identifier), which the IEEE assigns to specific hardware manufacturers. Nmap looks up those first 6 characters in its built-in local database file (/usr/share/nmap/nmap-mac-prefixes on Kali Linux).
+* If the address is unavailable, the program displays Not available.
 
-### 3. Collecting MAC (Media Access Control) Addresses
-* During ARP discovery, devices on the local network respond with their hardware MAC addresses.
-* Python retrieves the MAC address from Nmap's results; if an address is unavailable (such as for the scanning host itself), the program cleanly displays Not available.
+### 2. Port scanning  &  OS Fingerprinting (-O)
+* .Identifies open ports on the active devices in your local network by default : After discovering active devices, we pass their IP addresses to the port-scanning stage . Nmap checks the selected TCP ports & it identifies their states. Python retrieves the port information from Nmap's scan results.
+* *OS Fingerprinting:* Finds/extracts the exact OS of the target device - Nmap sends specially crafted TCP/UDP packets & analyzes the responses ( like default TTL values , TCP window sizes , etc ) to identify the OS.
 
-### 4. Port Scanning & 5. Identifying Services and Versions (-Pn & -sV)
+### 3. Identifies services & versions running on open ports using (Service version enumeration) :
 * *-Pn*: Skips host discovery (already completed in Stage 1) so all active targets remain intact.
 * *-sV*: Scans the top 1,000 most common TCP ports and probes open ports to identify running services and software versions.
-* *Port Scanning:* Nmap checks the selected ports on each active device, identifies their states (open, closed, filtered), and Python retrieves the open port numbers.
-* *Service & Version Detection:* Nmap sends service probes to open ports to fingerprint the running application and version (e.g., http, domain, mysql), and Python extracts the service name and version for the report.
+* *Service & Version Detection:* Nmap identifies open ports. It sends service-detection probes & it analyzes the responses and compares it against a database of thousands of known service signatures. It attempts to identify the service name and version. Python extracts the information and adds it to the report.
 
-### 6. Automated Network Report Generation
-* Compiles all collected information (IP addresses, MAC addresses, open ports, and running services/versions) into a single, organized text report (scan_report.txt).
+### 4. Flagging High-Risk ports
+* Once an open port is found, ur script automatically checks it against a defined dictionary (RISKY_PORTS), flags it as RISKY in terminal, if it has an insecure service exposed.
+
+### 5. Automated Network Report Generation (JSON Audit Report)
+* Compiles all collected information and stores it as a clean, structured JSON file at end of scan, to review these findings later.
+JSON audit report is an audit record ,  that uses nested key-value pairs and arrays to keep findings, timestamps, and metadata structured.
+
 
 ---
 
@@ -68,7 +73,7 @@ sudo ./venv/bin/python3 home_scanner.py
 Enter your local subnet when prompted (e.g., 192.168.0.0/24). Once complete, view the generated report:
 
 ```bash
-cat scan_report.txt
+cat scan_report.json
 ```
 
 ## Sample Output (Actual output from Kali Linux ) , but changed IP addresses & MAC addresses
