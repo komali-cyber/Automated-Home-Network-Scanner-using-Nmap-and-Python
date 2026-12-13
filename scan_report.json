@@ -1,0 +1,117 @@
+{
+    "report_title": "Network Scan Report for 192.168.0.0/24",
+    "subnet": "192.168.0.0/24",
+    "active_devices_count": 7,
+    "devices": [
+        {
+            "ip": "192.168.0.1",
+            "mac": "0C:EF:15:FE:0E:E1",
+            "vendor": "Unknown Vendor",
+            "os": "Linux 3.10 - 4.11",
+            "open_ports": [
+                {
+                    "port": 1900,
+                    "protocol": "tcp",
+                    "service": "upnp",
+                    "version": "1.6.19",
+                    "risk_warning": "None"
+                }
+            ]
+        },
+        {
+            "ip": "192.168.0.2",
+            "mac": "0E:16:E8:85:D4:7A",
+            "vendor": "Unknown Vendor",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 1900,
+                    "protocol": "tcp",
+                    "service": "upnp",
+                    "version": "1.6.19",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        },
+        {
+            "ip": "192.168.0.4",
+            "mac": "16:7F:D0:F9:B7:F7",
+            "vendor": "Unknown Vendor",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 1900,
+                    "protocol": "tcp",
+                    "service": "upnp",
+                    "version": "1.6.19",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        },
+        {
+            "ip": "192.168.0.5",
+            "mac": "A8:A2:37:BF:BE:DE",
+            "vendor": "Arcadyan",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 1900,
+                    "protocol": "tcp",
+                    "service": "upnp",
+                    "version": "1.6.19",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        },
+        {
+            "ip": "192.168.0.6",
+            "mac": "4C:49:6C:98:BE:D5",
+            "vendor": "Intel Corporate",
+            "os": "Microsoft Windows 11 21H2",
+            "open_ports": [
+                {
+                    "port": 3306,
+                    "protocol": "tcp",
+                    "service": "mysql",
+                    "version": "",
+                    "risk_warning": "None"
+                }
+            ]
+        },
+        {
+            "ip": "192.168.0.8",
+            "mac": "38:D5:7A:36:22:29",
+            "vendor": "Cloud Network Technology Singapore PTE.",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 3306,
+                    "protocol": "tcp",
+                    "service": "mysql",
+                    "version": "",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        },
+        {
+            "ip": "192.168.0.9",
+            "mac": "Not available",
+            "vendor": "Unknown Vendor",
+            "os": "Unknown OS",
+            "open_ports": [
+                {
+                    "port": 3306,
+                    "protocol": "tcp",
+                    "service": "mysql",
+                    "version": "",
+                    "risk_warning": "None"
+                },
+                "None found"
+            ]
+        }
+    ]
+}
