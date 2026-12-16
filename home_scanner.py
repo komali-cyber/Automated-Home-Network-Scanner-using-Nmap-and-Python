@@ -25,7 +25,7 @@ RISKY_PORTS = {                                   #List of the ports that are in
 }
 
 
-subnet = input("Enter home subnet (e.g.,192.168.1.0/24):").strip() #Taking input from the user to know the subnet or loacl network of the user
+subnet = input("Enter home subnet (e.g.,192.168.1.0/24):").strip() #Taking input from the user to know the subnet or local network of the user
 scanner = nmap.PortScanner()   #creates nmap scanner object in python that will run the scan & show the results & store it 
 
 # 1. DISCOVER ACTIVE DEVICES USING ARP PING (-sn -PR)
